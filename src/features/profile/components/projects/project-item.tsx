@@ -1,92 +1,74 @@
-import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
-import { Accordion as AccordionPrimitive } from "radix-ui";
 import React from "react";
 
-import { Icons } from "@/components/icons";
-import { Markdown } from "@/components/markdown";
+import { SpotlightCard } from "@/components/spotlight-card";
 import { Tag } from "@/components/ui/tag";
-import { SimpleTooltip } from "@/components/ui/tooltip";
-import { Prose } from "@/components/ui/typography";
 import { UTM_PARAMS } from "@/config/site";
 import { addQueryParams } from "@/utils/url";
 
 import type { Project } from "../../types/projects";
 
-export function ProjectItem({
-  className,
-  project,
-}: {
-  className?: string;
-  project: Project;
-}) {
+export function ProjectItem({ project }: { project: Project }) {
+  const previewSrc =
+    project.image || "/images/backgrounds/HYSe6DuaYAA0ECT.jpeg";
+
   return (
-    <AccordionPrimitive.Item value={project.id} asChild>
-      <div className={className}>
-        <div className="flex items-center">
-          {project.logo ? (
-            <Image
-              src={project.logo}
-              alt={project.title}
-              width={32}
-              height={32}
-              quality={100}
-              className="mx-4 flex size-6 shrink-0"
-              unoptimized
-            />
-          ) : (
-            <div
-              className="mx-4 flex size-6 shrink-0 items-center justify-center text-muted-foreground"
-              aria-hidden="true"
-            >
-              <Icons.project className="size-5" />
-            </div>
-          )}
-
-          <div className="flex-1 border-l border-dashed border-edge">
-            <AccordionPrimitive.Trigger className="group/project flex w-full items-center justify-between gap-4 p-4 pr-2 text-left transition-colors duration-200 select-none hover:bg-muted/40 [&[data-state=open]_.lucide-chevron-down]:rotate-180">
-              <div>
-                <h3 className="mb-1 flex items-center gap-2 font-heading leading-snug font-medium text-balance decoration-ring underline-offset-4 group-hover/project:underline">
-                  {project.title}
-                  <SimpleTooltip content="Open Project Link">
-                    <a
-                      className="flex shrink-0 text-muted-foreground hover:text-foreground"
-                      href={addQueryParams(project.link, UTM_PARAMS)}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      <ArrowUpRightIcon className="pointer-events-none size-4" />
-                      <span className="sr-only">Open</span>
-                    </a>
-                  </SimpleTooltip>
-                </h3>
-
-                <p className="text-sm text-muted-foreground">{project.time}</p>
-              </div>
-
-              <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform duration-300" />
-            </AccordionPrimitive.Trigger>
-          </div>
+    <SpotlightCard className="h-full">
+      <a
+        href={addQueryParams(project.link, UTM_PARAMS)}
+        target="_blank"
+        rel="noopener"
+        data-cursor="VIEW ↗"
+        className="group/project flex h-full flex-col gap-3 p-3"
+      >
+        {/* Interface preview image */}
+        <div className="relative aspect-16/10 overflow-hidden rounded-lg border border-white/10 bg-zinc-900 select-none">
+          <Image
+            src={previewSrc}
+            alt={`${project.title} interface preview`}
+            width={1200}
+            height={750}
+            quality={95}
+            unoptimized
+            className="h-full w-full object-cover transition-transform duration-500 group-hover/project:scale-105"
+          />
+          <div className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-white/10 ring-inset" />
+          <span className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full border border-white/15 bg-black/60 text-zinc-200 backdrop-blur-md transition-transform duration-300 group-hover/project:scale-110 group-hover/project:text-white">
+            <ArrowUpRightIcon className="size-3.5" />
+          </span>
         </div>
 
-        <AccordionPrimitive.Content className="overflow-hidden duration-300 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-          <div className="space-y-4 border-t border-dashed border-edge p-4">
-            {project.description && (
-              <Prose>
-                <Markdown>{project.description}</Markdown>
-              </Prose>
-            )}
+        {/* Title, short description & tags */}
+        <div className="flex flex-1 flex-col justify-between gap-3 px-1 pb-1">
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-heading text-lg leading-snug font-semibold text-foreground decoration-ring underline-offset-4 group-hover/project:underline">
+                {project.title}
+              </h3>
+              <span className="font-mono text-xs text-muted-foreground">
+                {project.time}
+              </span>
+            </div>
 
-            {project.skills.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {project.skills.map((skill, index) => (
-                  <Tag key={index}>{skill}</Tag>
-                ))}
-              </div>
+            {project.description && (
+              <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {project.description}
+              </p>
             )}
           </div>
-        </AccordionPrimitive.Content>
-      </div>
-    </AccordionPrimitive.Item>
+
+          {project.skills.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {project.skills.map((skill, index) => (
+                <Tag key={index} className="text-[11px]">
+                  {skill}
+                </Tag>
+              ))}
+            </div>
+          )}
+        </div>
+      </a>
+    </SpotlightCard>
   );
 }

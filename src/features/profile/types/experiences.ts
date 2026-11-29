@@ -8,7 +8,7 @@ export type ExperiencePositionIcon =
 export type ExperiencePosition = {
   id: string;
   title: string;
-  year: string;
+  year?: string;
   employmentType?: string;
   description?: string;
   icon?: ExperiencePositionIcon;

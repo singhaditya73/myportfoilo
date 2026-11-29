@@ -1,21 +1,10 @@
-import { cn } from "@/lib/utils";
-
 export default function BlogLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto border-x border-edge md:max-w-3xl">
-      <div
-        className={cn(
-          "h-8 px-2",
-          "screen-line-after",
-          "before:absolute before:-left-[100vw] before:-z-1 before:h-full before:w-[200vw]",
-          "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:var(--color-edge)]/56"
-        )}
-      />
-
+    <div className="mx-auto mb-16 overflow-hidden rounded-2xl border border-black/10 bg-white/88 shadow-[0_16px_48px_rgba(0,0,0,0.12)] md:max-w-4xl dark:border-white/12 dark:bg-zinc-950/82 dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
       {children}
     </div>
   );

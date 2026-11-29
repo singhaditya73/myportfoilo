@@ -3,18 +3,18 @@ import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
 import { GithubCalendarSection } from "@/components/github-calendar-section";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SectionDivider } from "@/components/section-divider";
+import { VelocityTicker } from "@/components/velocity-marquee";
 import { USER } from "@/data/user";
 import { About } from "@/features/profile/components/about";
 import { Awards } from "@/features/profile/components/awards";
-import { Certifications } from "@/features/profile/components/certifications";
+import { Blog } from "@/features/profile/components/blog";
 import { Experiences } from "@/features/profile/components/experiences";
 import { Overview } from "@/features/profile/components/overview";
 import { ProfileCover } from "@/features/profile/components/profile-cover";
-import { ProfileHeader } from "@/features/profile/components/profile-header";
 import { Projects } from "@/features/profile/components/projects";
 import { SocialLinks } from "@/features/profile/components/social-links";
 import { TeckStack } from "@/features/profile/components/teck-stack";
-import { cn } from "@/lib/utils";
 
 export default function Page() {
   return (
@@ -26,55 +26,54 @@ export default function Page() {
         }}
       />
 
-      <div className="mx-auto md:max-w-3xl">
+      <div className="mx-auto space-y-10 pb-16 md:max-w-4xl">
         <ProfileCover />
-        <ProfileHeader />
-        <Separator />
 
-        <ScrollReveal delay={0.1}>
-          <Overview />
-        </ScrollReveal>
-        <Separator />
+        <VelocityTicker />
 
-        <ScrollReveal delay={0.2}>
-          <SocialLinks />
-        </ScrollReveal>
-        <Separator />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ScrollReveal delay={0.05} className="h-full">
+            <Overview />
+          </ScrollReveal>
 
-        <ScrollReveal delay={0.3}>
+          <ScrollReveal delay={0.1} className="h-full">
+            <SocialLinks />
+          </ScrollReveal>
+        </div>
+
+        <ScrollReveal delay={0.08}>
           <About />
         </ScrollReveal>
-        <Separator />
 
-        <ScrollReveal delay={0.4}>
+        <ScrollReveal delay={0.08}>
           <TeckStack />
         </ScrollReveal>
-        <Separator />
 
-        <ScrollReveal delay={0.1}>
+        <SectionDivider index="01" label="Experience" />
+
+        <ScrollReveal delay={0.08}>
           <Experiences />
         </ScrollReveal>
-        <Separator />
 
-        <ScrollReveal delay={0.1}>
+        <SectionDivider index="02" label="Selected Work" />
+
+        <ScrollReveal delay={0.08}>
           <Projects />
         </ScrollReveal>
-        <Separator />
 
-        <ScrollReveal delay={0.1}>
+        <SectionDivider index="03" label="Journal" />
+
+        <ScrollReveal delay={0.08}>
+          <Blog />
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.08}>
           <Awards />
         </ScrollReveal>
-        <Separator />
 
-        <ScrollReveal delay={0.1}>
-          <Certifications />
-        </ScrollReveal>
-        <Separator />
-
-        <ScrollReveal delay={0.2}>
+        <ScrollReveal delay={0.08}>
           <GithubCalendarSection />
         </ScrollReveal>
-        <Separator />
       </div>
     </>
   );
@@ -93,17 +92,4 @@ function getPageJsonLd(): WithContext<PageSchema> {
       image: USER.avatar,
     },
   };
-}
-
-function Separator({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative flex h-8 w-full border-x border-edge",
-        "before:absolute before:-left-[100vw] before:-z-1 before:h-8 before:w-[200vw]",
-        "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:var(--color-edge)]/56",
-        className
-      )}
-    />
-  );
 }

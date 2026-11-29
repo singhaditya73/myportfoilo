@@ -70,11 +70,6 @@ const DAIFOLIO_LINKS: CommandLinkItem[] = [
     icon: Icons.award,
   },
   {
-    title: "Certifications",
-    href: "/#certs",
-    icon: Icons.certificate,
-  },
-  {
     title: "Download vCard",
     href: "/vcard",
     icon: CircleUserIcon,

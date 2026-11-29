@@ -36,7 +36,13 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
         )}
       </div>
 
-      <div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">
+      <div
+        className={
+          experience.positions.length > 1
+            ? "relative space-y-4 before:absolute before:top-6 before:bottom-2 before:left-3 before:w-px before:bg-border"
+            : "relative space-y-4"
+        }
+      >
         {experience.positions.map((position, index) => {
           return <ExperiencePositionItem key={index} position={position} />;
         })}

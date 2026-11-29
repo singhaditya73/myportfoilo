@@ -15,8 +15,20 @@ export const META_THEME_COLORS = {
 
 export const MAIN_NAV: NavItem[] = [
   {
-    title: "Back to Home",
+    title: "Home",
     href: "/",
+  },
+  {
+    title: "Projects",
+    href: "/#projects",
+  },
+  {
+    title: "Blog",
+    href: "/blog",
+  },
+  {
+    title: "Write",
+    href: "/blog/new",
   },
 ];
 

@@ -13,7 +13,7 @@ const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
 
 export function Awards() {
   return (
-    <Panel id="awards">
+    <Panel id="awards" className="h-full">
       <PanelHeader>
         <PanelTitle>
           Honors & Awards

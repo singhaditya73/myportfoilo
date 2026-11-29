@@ -16,9 +16,9 @@ export function ExperiencePositionItem({
 }) {
   return (
     <AccordionPrimitive.Item value={position.id} asChild>
-      <div className="relative last:before:absolute last:before:h-full last:before:w-4 last:before:bg-background">
+      <div className="relative">
         <AccordionPrimitive.Trigger className="group/experience block w-full text-left select-none [&[data-state=open]_.lucide-chevron-down]:rotate-180">
-          <div className="relative z-1 mb-1 flex items-center gap-3 bg-background">
+          <div className="relative z-1 mb-1 flex items-center gap-3">
             <div className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
               <ExperienceIcon className="size-4" icon={position.icon} />
             </div>
@@ -27,19 +27,20 @@ export function ExperiencePositionItem({
               {position.title}
             </h4>
 
-            <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform duration-300" />
+            <ChevronDownIcon className="size-4 shrink-0 text-zinc-300 transition-transform duration-300 group-hover/experience:text-white" />
           </div>
 
-          <p className="flex items-center gap-2 pl-9 text-sm text-muted-foreground">
-            {position.employmentType && (
-              <>
+          {(position.employmentType || position.year) && (
+            <p className="flex items-center gap-2 pl-9 text-sm text-muted-foreground">
+              {position.employmentType && (
                 <span>{position.employmentType}</span>
+              )}
+              {position.employmentType && position.year && (
                 <span className="flex h-4 w-px shrink-0 bg-border" />
-              </>
-            )}
-
-            <span>{position.year}</span>
-          </p>
+              )}
+              {position.year && <span>{position.year}</span>}
+            </p>
+          )}
         </AccordionPrimitive.Trigger>
 
         <AccordionPrimitive.Content className="overflow-hidden duration-300 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">

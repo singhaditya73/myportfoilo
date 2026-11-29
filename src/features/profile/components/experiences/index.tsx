@@ -21,9 +21,14 @@ export function Experiences() {
         defaultValue={defaultValue}
         asChild
       >
-        <div className="pr-2 pl-4">
-          {EXPERIENCES.map((experience, index) => {
-            return <ExperienceItem key={index} experience={experience} />;
+        <div className="px-4">
+          {EXPERIENCES.map((experience) => {
+            return (
+              <ExperienceItem
+                key={experience.company}
+                experience={experience}
+              />
+            );
           })}
         </div>
       </AccordionPrimitive.Root>

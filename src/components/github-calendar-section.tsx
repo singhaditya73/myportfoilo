@@ -16,7 +16,7 @@ export function GithubCalendarSection() {
 
   if (!mounted) {
     return (
-      <Panel>
+      <Panel className="h-full">
         <PanelContent className="flex min-h-[160px] justify-center overflow-hidden px-6 pt-6 pb-6">
           <div className="h-32 w-full animate-pulse rounded-md bg-muted/20" />
         </PanelContent>
@@ -28,7 +28,7 @@ export function GithubCalendarSection() {
   const isDark = currentTheme === "dark";
 
   return (
-    <Panel>
+    <Panel className="flex h-full flex-col justify-center">
       <PanelContent className="flex justify-center px-4 pt-6 pb-6 md:px-8">
         <div className="scrollbar-thin scrollbar-thumb-zinc-500/20 scrollbar-track-transparent flex w-full justify-center overflow-x-auto pb-4">
           <GitHubCalendar

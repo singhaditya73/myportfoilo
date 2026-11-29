@@ -8,7 +8,7 @@ import { IntroItem } from "./intro-item";
 
 export function Overview() {
   return (
-    <Panel>
+    <Panel className="flex h-full flex-col justify-center">
       <h2 className="sr-only">Overview</h2>
 
       <PanelContent className="space-y-2">

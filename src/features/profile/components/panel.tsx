@@ -10,7 +10,8 @@ function Panel({ className, ...props }: React.ComponentProps<"section">) {
     <section
       data-slot="panel"
       className={cn(
-        "screen-line-before screen-line-after border-x border-edge",
+        "overflow-hidden rounded-2xl border border-black/10 bg-white/88 shadow-[0_16px_48px_rgba(0,0,0,0.12)] transition-all duration-300",
+        "dark:border-white/12 dark:bg-zinc-950/78 dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)]",
         className
       )}
       {...props}
@@ -22,7 +23,7 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="panel-header"
-      className={cn("screen-line-after px-4", className)}
+      className={cn("border-b border-edge/70 px-5 py-3.5", className)}
       {...props}
     />
   );
@@ -38,7 +39,10 @@ function PanelTitle({
   return (
     <Comp
       data-slot="panel-title"
-      className={cn("font-heading text-3xl font-semibold", className)}
+      className={cn(
+        "font-heading text-2xl font-semibold tracking-tight sm:text-3xl",
+        className
+      )}
       {...props}
     />
   );
@@ -46,7 +50,7 @@ function PanelTitle({
 
 function PanelContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="panel-body" className={cn("p-4", className)} {...props} />
+    <div data-slot="panel-body" className={cn("p-5", className)} {...props} />
   );
 }
 

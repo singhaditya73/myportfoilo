@@ -5,12 +5,21 @@ export const AWARDS: Award[] = [
     id: "cummins-scholarship-2025",
     prize: "Full Scholarship",
     title: "Cummins Scholarship Holder",
-    date: "2025-0",
+    date: "2025-01",
     grade: "University",
     description:
       "Full reimbursement of academic fees for the entire B.Tech program.",
     referenceLink:
       "https://drive.google.com/file/d/1APmxSfSC3RASJBlp8JzHjGsd3RjFftMy/view?usp=drive_link",
+  },
+  {
+    id: "csi-secretary",
+    prize: "Leadership",
+    title: "Secretary — CSI Student Chapter",
+    date: "2025-01",
+    grade: "University",
+    description:
+      "Led and organized technical workshops and coding events for the Computer Society of India Student Chapter.",
   },
   {
     id: "girl-script-soc-2024",

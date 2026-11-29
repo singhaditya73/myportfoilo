@@ -1,6 +1,4 @@
-import { Accordion as AccordionPrimitive } from "radix-ui";
-
-import { CollapsibleList } from "@/components/collapsible-list";
+import { StaggerGrid } from "@/components/stagger-grid";
 
 import { PROJECTS } from "../../data/projects";
 import { Panel, PanelHeader, PanelTitle } from "../panel";
@@ -9,25 +7,22 @@ import { ProjectItem } from "./project-item";
 export function Projects() {
   return (
     <Panel id="projects">
-      <PanelHeader>
-        <PanelTitle>
-          Projects
-          <sup className="ml-1 font-mono text-sm text-muted-foreground select-none">
+      <PanelHeader className="flex items-center justify-between gap-2">
+        <div className="flex items-baseline gap-2">
+          <PanelTitle>Projects</PanelTitle>
+          <span className="font-mono text-xs text-muted-foreground">
             ({PROJECTS.length})
-          </sup>
-        </PanelTitle>
+          </span>
+        </div>
       </PanelHeader>
 
-      <AccordionPrimitive.Root
-        type="multiple"
-        defaultValue={["react-wheel-picker", "chanhdaidotcom", "zadark"]}
-      >
-        <CollapsibleList
-          items={PROJECTS}
-          max={4}
-          renderItem={(item) => <ProjectItem project={item} />}
-        />
-      </AccordionPrimitive.Root>
+      <div className="p-4">
+        <StaggerGrid>
+          {PROJECTS.map((item) => (
+            <ProjectItem key={item.id} project={item} />
+          ))}
+        </StaggerGrid>
+      </div>
     </Panel>
   );
 }

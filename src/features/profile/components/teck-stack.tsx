@@ -115,7 +115,7 @@ export function TeckStack() {
   };
 
   return (
-    <Panel id="stack">
+    <Panel id="stack" className="flex h-full flex-col">
       <PanelHeader>
         <PanelTitle>Stack</PanelTitle>
       </PanelHeader>
@@ -125,7 +125,7 @@ export function TeckStack() {
           "[--pattern-foreground:var(--color-zinc-950)]/5 dark:[--pattern-foreground:var(--color-white)]/5",
           "bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center",
           "bg-zinc-950/0.75 dark:bg-white/0.75",
-          "flex flex-col gap-10 overflow-hidden py-8"
+          "flex flex-1 flex-col justify-center gap-10 overflow-hidden py-8"
         )}
       >
         <div className="group relative flex w-full overflow-hidden select-none">

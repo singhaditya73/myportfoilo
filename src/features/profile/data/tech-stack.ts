@@ -27,13 +27,6 @@ export const TECH_STACK: TechStack[] = [
     href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
     categories: ["Language"],
   },
-  {
-    key: "solidity",
-    title: "Solidity",
-    href: "https://soliditylang.org/",
-    categories: ["Language"],
-    isHosted: false,
-  },
 
   // AI/ML
   {

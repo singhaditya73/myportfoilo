@@ -1,11 +1,11 @@
 export function SiteFooter() {
   return (
-    <footer className="max-w-screen overflow-x-hidden px-2">
-      <div className="screen-line-before mx-auto border-x border-edge pt-4 md:max-w-3xl">
-        <p className="mb-4 text-center font-mono text-sm text-balance text-muted-foreground">
+    <footer className="relative z-10 max-w-screen overflow-x-hidden px-2 pb-8">
+      <div className="mx-auto flex items-center justify-center rounded-full border border-black/10 bg-white/80 px-6 py-3 shadow-lg backdrop-blur-md md:max-w-4xl dark:border-white/12 dark:bg-zinc-950/75">
+        <p className="text-center font-mono text-xs text-balance text-muted-foreground sm:text-sm">
           Built by{" "}
           <a
-            className="link"
+            className="link text-foreground"
             href="https://www.linkedin.com/in/aditya-singh73"
             target="_blank"
             rel="noopener"
@@ -14,9 +14,6 @@ export function SiteFooter() {
           </a>
           .
         </p>
-      </div>
-      <div className="pb-[env(safe-area-inset-bottom,0px)]">
-        <div className="flex h-2" />
       </div>
     </footer>
   );

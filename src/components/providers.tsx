@@ -14,11 +14,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <JotaiProvider>
       <ThemeProvider
-        enableSystem
         disableTransitionOnChange
         enableColorScheme
         storageKey="theme"
-        defaultTheme="system"
+        defaultTheme="dark"
+        forcedTheme="dark"
         attribute="class"
       >
         <AppProgressProvider
